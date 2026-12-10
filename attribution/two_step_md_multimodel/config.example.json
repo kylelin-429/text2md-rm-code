@@ -1,0 +1,81 @@
+{
+  "models": {
+    "neon": {
+      "id": "gemini-4-neon",
+      "provider": "vertex",
+      "label": "Gemini 4 Neon",
+      "thinking": "HIGH",
+      "max_output_tokens": 65536
+    },
+    "hydrogen": {
+      "id": "gemini-4-hydrogen",
+      "provider": "vertex",
+      "label": "Gemini 4 Hydrogen",
+      "thinking": "HIGH",
+      "max_output_tokens": 65536
+    },
+    "carbon": {
+      "id": "gemini-4-carbon",
+      "provider": "vertex",
+      "label": "Gemini 4 Carbon",
+      "thinking": "HIGH",
+      "max_output_tokens": 65536
+    },
+    "argon": {
+      "id": "gemini-4-argon",
+      "provider": "vertex",
+      "label": "Gemini 4 Argon",
+      "thinking": "HIGH",
+      "max_output_tokens": 65536
+    },
+    "sol": {
+      "id": "gpt-6.2-sol",
+      "provider": "openai",
+      "label": "GPT-6.2-Sol",
+      "thinking": "high",
+      "max_output_tokens": 65536
+    },
+    "terra": {
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "label": "GPT-6.1-Terra",
+      "thinking": "high",
+      "max_output_tokens": 65536
+    },
+    "opus": {
+      "id": "global.anthropic.claude-opus-5-5",
+      "provider": "bedrock",
+      "label": "Claude Opus 5.5",
+      "thinking": "high",
+      "max_output_tokens": 65536
+    }
+  },
+  "project": "cnvprd-core-cn-npd",
+  "location": "global",
+  "expected_pairs": 20,
+  "expected_trajectories_per_model": 40,
+  "steps": [
+    "01_image",
+    "02_md"
+  ],
+  "prompt_hashes": {
+    "01_image_system.txt": "d1ef99071f6231cc56b0e63ab3d7add2f2bc322821024395933601b13dedd766",
+    "02_md_schema.json": "ac5fb429fa65fa0dda6ec6a1b3cccefafa3e5b8ce0f971b1bb9e40b90b071746",
+    "02_md_system.txt": "fefbd7a56d3bf99f39d1a0f613a0a6bd014aab1c1cab75b1da5fb463f33777c2",
+    "01_image_schema.json": "d7a6c7bb0185918f23075832bcdb69ae55b48d222c4416f24cfed79cc899b712"
+  },
+  "source_two_step": "md-rm-hydrogen-2step-20261208",
+  "image_policy": "Same full-resolution JPEG quality95 chroma subsampling0 bytes for all seven two-step models; no resize or crop. Historical Neon four-step uses original PNG.",
+  "baseline": "Historical Neon four-step HIGH max65536. 39 complete trajectories; missing Union retried twice but ownership fields remain inconsistent. All 40 independent image scores available; missing MD responsibility score stays null.",
+  "provider_notes": [
+    "Vendor HIGH/high settings are not identical compute budgets.",
+    "Bedrock numerical and array bounds described in schema, then enforced by the same local validator; output fields and SP unchanged.",
+    "No human labels, peer outputs, origin model names or JSON in two-step requests.",
+    "Step 2 uses only its own model step-1 issues."
+  ],
+  "terra_substitution": "User approved GPT-6.1-Terra after GPT-6.2-Terra API returned 404.",
+  "validation_notes": [
+    "Invalid image bbox coordinates are retained in warnings and suppressed in display, never rescaled or invented. Issue text, severity and scores remain unchanged. Same policy for all models."
+  ],
+  "transport_notes": "Original Carbon worker uses 900s read timeout; returned transport failures retry with 1800s timeout, same payload and two-attempt cap. No model, prompt, input, generation ceiling or scoring change."
+}

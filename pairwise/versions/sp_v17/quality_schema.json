@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "properties": {
+    "input_status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "unjudgeable",
+        "source_conflict"
+      ]
+    },
+    "input_issue": {
+      "type": "string"
+    },
+    "global_aesthetic_appeal": {
+      "type": "object",
+      "properties": {
+        "assessment": {
+          "type": "string"
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            4.5,
+            5,
+            null
+          ]
+        }
+      },
+      "required": [
+        "assessment",
+        "score"
+      ],
+      "additionalProperties": false
+    },
+    "global_visual_cohesion": {
+      "type": "object",
+      "properties": {
+        "assessment": {
+          "type": "string"
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            4.5,
+            5,
+            null
+          ]
+        }
+      },
+      "required": [
+        "assessment",
+        "score"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input_status",
+    "input_issue",
+    "global_aesthetic_appeal",
+    "global_visual_cohesion"
+  ],
+  "additionalProperties": false
+}

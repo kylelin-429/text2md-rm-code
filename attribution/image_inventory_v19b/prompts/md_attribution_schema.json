@@ -1,0 +1,132 @@
+{
+  "type": "object",
+  "properties": {
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "original_points": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "full",
+              "partial",
+              "unsupported",
+              "uncertain"
+            ]
+          },
+          "md_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "quote": {
+                  "type": "string"
+                },
+                "explanation_zh": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "quote",
+                "explanation_zh"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "attribution_reason_zh": {
+            "type": "string"
+          },
+          "counterevidence_or_uncertainty_zh": {
+            "type": "string"
+          },
+          "md_points": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "original_points",
+          "status",
+          "md_evidence",
+          "attribution_reason_zh",
+          "counterevidence_or_uncertainty_zh",
+          "md_points"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "original_points": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "full",
+              "partial",
+              "unsupported",
+              "uncertain"
+            ]
+          },
+          "md_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "quote": {
+                  "type": "string"
+                },
+                "explanation_zh": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "quote",
+                "explanation_zh"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "attribution_reason_zh": {
+            "type": "string"
+          },
+          "counterevidence_or_uncertainty_zh": {
+            "type": "string"
+          },
+          "md_points": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "original_points",
+          "status",
+          "md_evidence",
+          "attribution_reason_zh",
+          "counterevidence_or_uncertainty_zh",
+          "md_points"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "strengths",
+    "issues"
+  ],
+  "additionalProperties": false
+}

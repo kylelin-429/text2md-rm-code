@@ -1,0 +1,33 @@
+{
+  "version": "Unified RM v1",
+  "model": "gemini-4-neon",
+  "reasoning": "high",
+  "expected_samples": 542,
+  "expected_pairs": 271,
+  "expected_calls": 2168,
+  "max_output_tokens": 65536,
+  "concurrency": 48,
+  "image_detail": "high",
+  "image_policy": "original_png",
+  "scoring_policy": "alignment-aes-equal-v1",
+  "source": "full frozen 271-pair benchmark, 100 dev + 171 test; one original trajectory per side",
+  "human_labels_in_teacher": false,
+  "model_names_in_teacher": false,
+  "prior_judgments_in_teacher": false,
+  "new_samples": 542,
+  "new_expected_calls": 2168,
+  "provider": "vertex",
+  "project": "cnvprd-core-cn-npd",
+  "location": "global",
+  "baseline_experiment": "unified-rm-271pairs-20261207",
+  "thinking_level": "HIGH",
+  "media_resolution": "MEDIA_RESOLUTION_HIGH",
+  "transport": "Vertex generateContent REST",
+  "provider_mapping_note": "Identical prompts, output JSON schemas, original image bytes, scoring, labels and split. Provider transport maps reasoning high to HIGH and image detail high to MEDIA_RESOLUTION_HIGH; these are vendor-specific and not identical compute budgets.",
+  "budget_change": {
+    "previous_max_output_tokens": 20000,
+    "approved_date": "2026-12-08",
+    "reason": "Pilot Planner and Union reached MAX_TOKENS twice. User approved only a larger output ceiling.",
+    "rerun_policy": "All four pilot trajectories rerun from scratch at 65536. Old 20000-token attempts archived, never mixed into current results."
+  }
+}

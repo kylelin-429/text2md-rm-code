@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "source_notes": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source_quote": {
+            "type": "string"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "important",
+              "minor"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "source_quote",
+          "criterion",
+          "importance"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "source_notes",
+    "items"
+  ],
+  "additionalProperties": false
+}

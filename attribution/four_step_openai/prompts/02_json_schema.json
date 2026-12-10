@@ -1,0 +1,159 @@
+{
+  "type": "object",
+  "properties": {
+    "scope_summary_zh": {
+      "type": "string"
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "subtype": {
+            "type": "string"
+          },
+          "title_zh": {
+            "type": "string"
+          },
+          "description_zh": {
+            "type": "string"
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "risk"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "major",
+              "moderate",
+              "minor"
+            ]
+          },
+          "impact_scope": {
+            "type": "string",
+            "enum": [
+              "core_task",
+              "main_subject",
+              "secondary_content",
+              "local_detail",
+              "whole_image"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "query",
+                    "markdown",
+                    "json",
+                    "image"
+                  ]
+                },
+                "pointer": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "observation_zh": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "pointer",
+                "quote",
+                "observation_zh"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "element_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "region_xyxy_1000": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "alternative_explanation_zh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "subtype",
+          "title_zh",
+          "description_zh",
+          "certainty",
+          "severity",
+          "impact_scope",
+          "confidence",
+          "evidence",
+          "element_labels",
+          "region_xyxy_1000",
+          "alternative_explanation_zh"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "scope_summary_zh",
+    "coverage",
+    "issues",
+    "uncertainties"
+  ],
+  "additionalProperties": false
+}

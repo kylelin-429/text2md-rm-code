@@ -1,0 +1,25 @@
+{
+  "model": "gemini-4-neon",
+  "project": "cnvprd-core-cn-npd",
+  "location": "global",
+  "thinking_level": "HIGH",
+  "max_output_tokens": 65536,
+  "temperature": 1.0,
+  "media_resolution": "MEDIA_RESOLUTION_HIGH",
+  "variants": [
+    "one_visible",
+    "one_full",
+    "two_full"
+  ],
+  "workers": 18,
+  "max_attempts": 3,
+  "read_timeout_seconds": 1200,
+  "source_remote": "<SET_SOURCE_REMOTE> ",
+  "rates_usd_per_million": {
+    "input": 3,
+    "cached_input": 0.15,
+    "output_and_thinking": 15
+  },
+  "price_source": "https://cloud.google.com/model-garden/pricing",
+  "cost_policy": "Meter actual receipt usage including thinking and cache; compute at listed on-demand Global prices. Not an account invoice. Reuse vs full pipeline equivalent and retries shown separately."
+}

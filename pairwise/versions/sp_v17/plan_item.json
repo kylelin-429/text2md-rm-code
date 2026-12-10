@@ -1,0 +1,13 @@
+{
+  "id": "PLAN",
+  "kind": "plan_realization",
+  "evidence_chain": "md_to_image",
+  "criterion": "Realization of consequential design choices in each candidate Markdown, judged by the finished image. A beneficial departure from optional detail is not inherently a failure.",
+  "source_quote": "",
+  "importance": "important",
+  "anchors": {
+    "score_1": "Important plan-image contradictions substantially compromise the finished result.",
+    "score_3": "Meaningful design choices are only partially realized, with consequential unevenness.",
+    "score_5": "Consequential design intent is convincingly realized; harmless or beneficial departures do not lower the grade."
+  }
+}

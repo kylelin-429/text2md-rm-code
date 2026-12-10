@@ -1,0 +1,18 @@
+END OF INPUTS. Now judge global_aesthetic_appeal, global_visual_cohesion independently.
+
+DIRECT NUMERIC SCORECARD:
+5: perfect whole-image aesthetic achievement on this criterion.
+4.5: no perceptible whole-image aesthetic flaw on this criterion.
+4: good overall, with a real MILD whole-image aesthetic weakness.
+3: a CLEAR, CONSEQUENTIAL whole-image aesthetic problem.
+2: the whole-image aesthetic quality is seriously compromised.
+1: this whole-image aesthetic quality essentially fails.
+
+Use only the numeric values [1, 2, 3, 4, 4.5, 5]. Values such as 3.5 are invalid.
+A clean, ordinary but aesthetically flawless design is 4.5, not 4 for being
+ordinary. A slight imbalance is 4, not 3. A fully realized perfect expression is 5.
+For <=4, your sentence must identify the actual GLOBAL weakness and its effect.
+For 4.5 describe the flaw-free visual result; for 5 describe its perfect realization.
+Do not invent a limitation to fill an assessment. Do not infer a hidden target.
+
+Return the two direct numeric judgments; these anchors apply to THIS image, not a hypothetical example.

@@ -1,0 +1,156 @@
+{
+  "type": "object",
+  "properties": {
+    "md_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title_zh": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "omission",
+              "conflict",
+              "unreasonable_instruction"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "moderate",
+              "major",
+              "critical"
+            ]
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "uncertain"
+            ]
+          },
+          "query_quote": {
+            "type": "string"
+          },
+          "md_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quote": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "quote"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reason_zh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title_zh",
+          "kind",
+          "severity",
+          "certainty",
+          "query_quote",
+          "md_evidence",
+          "reason_zh"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "image_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "md_responsible",
+              "not_attributable",
+              "uncertain",
+              "rejected"
+            ]
+          },
+          "md_issue_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "md_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quote": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "quote"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reason_zh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_id",
+          "status",
+          "md_issue_ids",
+          "md_evidence",
+          "reason_zh"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary_zh": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "md_issues",
+    "image_decisions",
+    "summary_zh"
+  ],
+  "additionalProperties": false
+}

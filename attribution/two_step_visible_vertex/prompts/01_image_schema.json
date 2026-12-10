@@ -1,0 +1,204 @@
+{
+  "type": "object",
+  "properties": {
+    "alignment": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "composition_hierarchy": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lighting_depth": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "color_relationships": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "material_detail": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style_coherence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "structural_integrity": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "typography_information": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "technical_execution": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "composition_hierarchy",
+        "lighting_depth",
+        "color_relationships",
+        "material_detail",
+        "style_coherence",
+        "structural_integrity",
+        "typography_information",
+        "technical_execution"
+      ],
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "alignment",
+              "text",
+              "body",
+              "object",
+              "space",
+              "artifact",
+              "design"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "moderate",
+              "major",
+              "critical"
+            ]
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "uncertain"
+            ]
+          },
+          "observation_zh": {
+            "type": "string"
+          },
+          "query_quote": {
+            "type": "string"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "certainty",
+          "observation_zh",
+          "query_quote",
+          "bbox"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary_zh": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "alignment",
+    "visual",
+    "issues",
+    "summary_zh"
+  ],
+  "additionalProperties": false
+}

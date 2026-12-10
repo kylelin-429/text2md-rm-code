@@ -1,0 +1,294 @@
+{
+  "type": "object",
+  "properties": {
+    "A": {
+      "type": "object",
+      "properties": {
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dimension": {
+                "type": "string",
+                "enum": [
+                  "intent_constraints",
+                  "completeness_relations",
+                  "composition_hierarchy",
+                  "lighting_color_material_style",
+                  "text_content",
+                  "effective_design_choices"
+                ]
+              },
+              "title_zh": {
+                "type": "string"
+              },
+              "visual_observation_zh": {
+                "type": "string"
+              },
+              "importance_reason_zh": {
+                "type": "string"
+              },
+              "query_quote": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "enum": [
+                  -20,
+                  -10,
+                  -5,
+                  -2,
+                  2,
+                  5,
+                  10,
+                  20
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "dimension",
+              "title_zh",
+              "visual_observation_zh",
+              "importance_reason_zh",
+              "query_quote",
+              "confidence",
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dimension": {
+                "type": "string",
+                "enum": [
+                  "intent_constraints",
+                  "completeness_relations",
+                  "composition_hierarchy",
+                  "lighting_color_material_style",
+                  "text_content",
+                  "effective_design_choices"
+                ]
+              },
+              "title_zh": {
+                "type": "string"
+              },
+              "visual_observation_zh": {
+                "type": "string"
+              },
+              "importance_reason_zh": {
+                "type": "string"
+              },
+              "query_quote": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "enum": [
+                  -20,
+                  -10,
+                  -5,
+                  -2,
+                  2,
+                  5,
+                  10,
+                  20
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "dimension",
+              "title_zh",
+              "visual_observation_zh",
+              "importance_reason_zh",
+              "query_quote",
+              "confidence",
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "strengths",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "B": {
+      "type": "object",
+      "properties": {
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dimension": {
+                "type": "string",
+                "enum": [
+                  "intent_constraints",
+                  "completeness_relations",
+                  "composition_hierarchy",
+                  "lighting_color_material_style",
+                  "text_content",
+                  "effective_design_choices"
+                ]
+              },
+              "title_zh": {
+                "type": "string"
+              },
+              "visual_observation_zh": {
+                "type": "string"
+              },
+              "importance_reason_zh": {
+                "type": "string"
+              },
+              "query_quote": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "enum": [
+                  -20,
+                  -10,
+                  -5,
+                  -2,
+                  2,
+                  5,
+                  10,
+                  20
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "dimension",
+              "title_zh",
+              "visual_observation_zh",
+              "importance_reason_zh",
+              "query_quote",
+              "confidence",
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dimension": {
+                "type": "string",
+                "enum": [
+                  "intent_constraints",
+                  "completeness_relations",
+                  "composition_hierarchy",
+                  "lighting_color_material_style",
+                  "text_content",
+                  "effective_design_choices"
+                ]
+              },
+              "title_zh": {
+                "type": "string"
+              },
+              "visual_observation_zh": {
+                "type": "string"
+              },
+              "importance_reason_zh": {
+                "type": "string"
+              },
+              "query_quote": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "enum": [
+                  -20,
+                  -10,
+                  -5,
+                  -2,
+                  2,
+                  5,
+                  10,
+                  20
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "dimension",
+              "title_zh",
+              "visual_observation_zh",
+              "importance_reason_zh",
+              "query_quote",
+              "confidence",
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "strengths",
+        "issues"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "A",
+    "B"
+  ],
+  "additionalProperties": false
+}

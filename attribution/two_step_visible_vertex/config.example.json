@@ -1,0 +1,36 @@
+{
+  "model": "gemini-4-neon",
+  "project": "cnvprd-core-cn-npd",
+  "location": "global",
+  "thinking_levels": [
+    "HIGH"
+  ],
+  "steps": [
+    "01_image",
+    "02_union"
+  ],
+  "max_output_tokens": 65536,
+  "temperature": 1.0,
+  "media_resolution": "MEDIA_RESOLUTION_HIGH",
+  "workers": 48,
+  "max_attempts": 3,
+  "source_population": 1849,
+  "sample_size": 1849,
+  "image_policy": "Original PNG bytes in both calls; verified against SHA-256.",
+  "ablation": null,
+  "teacher_inputs_exclude": [
+    "Sol baseline judgments",
+    "human labels",
+    "other levels outputs"
+  ],
+  "rates_usd_per_million": {
+    "input": 3.0,
+    "cached_input": 0.15,
+    "output_and_thinking": 15.0
+  },
+  "price_source": "https://cloud.google.com/model-garden/pricing",
+  "thinking_source": "https://docs.cloud.google.com/gemini/platform/models/capabilities/thinking",
+  "read_timeout_seconds": 1200,
+  "reuse_source": "unified-rm-visible-2step-20261209",
+  "protocol": "Both calls use Neon HIGH. Step 2 traces only visible issues emitted by step 1; no independent upstream issue discovery."
+}

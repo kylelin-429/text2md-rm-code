@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "image_status": {
+      "type": "string",
+      "enum": [
+        "readable",
+        "unreadable"
+      ]
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "what",
+          "where"
+        ]
+      }
+    },
+    "visual_strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "visible_support": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim",
+          "visible_support"
+        ]
+      }
+    },
+    "visual_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "visible_support": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim",
+          "visible_support"
+        ]
+      }
+    },
+    "uncertain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "what",
+          "why"
+        ]
+      }
+    }
+  },
+  "required": [
+    "image_status",
+    "observations",
+    "visual_strengths",
+    "visual_issues",
+    "uncertain"
+  ]
+}

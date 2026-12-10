@@ -1,0 +1,8 @@
+requests
+jsonschema
+google-auth
+boto3
+anthropic
+Pillow
+numpy
+scipy

@@ -1,0 +1,364 @@
+{
+  "type": "object",
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source_issue_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "root_cause_key": {
+            "type": "string"
+          },
+          "title_zh": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "moderate",
+              "major",
+              "critical"
+            ]
+          },
+          "validity": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "uncertain"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "enum": [
+              "text2md",
+              "planner",
+              "renderer",
+              "unknown",
+              "shared"
+            ]
+          },
+          "owner_candidates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "text2md",
+                "planner",
+                "renderer"
+              ]
+            }
+          },
+          "attribution_confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "stage_states": {
+            "type": "object",
+            "properties": {
+              "text2md": {
+                "type": "string",
+                "enum": [
+                  "introduced",
+                  "inherited",
+                  "repaired",
+                  "not_implicated",
+                  "uncertain"
+                ]
+              },
+              "planner": {
+                "type": "string",
+                "enum": [
+                  "introduced",
+                  "inherited",
+                  "repaired",
+                  "not_implicated",
+                  "uncertain"
+                ]
+              },
+              "renderer": {
+                "type": "string",
+                "enum": [
+                  "introduced",
+                  "inherited",
+                  "repaired",
+                  "not_implicated",
+                  "uncertain"
+                ]
+              }
+            },
+            "required": [
+              "text2md",
+              "planner",
+              "renderer"
+            ],
+            "additionalProperties": false
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "query",
+                    "markdown",
+                    "json",
+                    "image"
+                  ]
+                },
+                "pointer": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "observation_zh": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "pointer",
+                "quote",
+                "observation_zh"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reason_zh": {
+            "type": "string"
+          },
+          "origin_transition": {
+            "type": "string",
+            "enum": [
+              "query_to_md",
+              "md_to_json",
+              "json_to_image",
+              "undetermined"
+            ]
+          },
+          "final_status": {
+            "type": "string",
+            "enum": [
+              "visible",
+              "repaired",
+              "not_observable",
+              "uncertain"
+            ]
+          },
+          "repair_stage": {
+            "type": "string",
+            "enum": [
+              "planner",
+              "renderer",
+              "none",
+              "unknown"
+            ]
+          },
+          "repair_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "query",
+                    "markdown",
+                    "json",
+                    "image"
+                  ]
+                },
+                "pointer": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "observation_zh": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "pointer",
+                "quote",
+                "observation_zh"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "source_issue_ids",
+          "root_cause_key",
+          "title_zh",
+          "severity",
+          "validity",
+          "owner",
+          "owner_candidates",
+          "attribution_confidence",
+          "stage_states",
+          "evidence",
+          "reason_zh",
+          "origin_transition",
+          "final_status",
+          "repair_stage",
+          "repair_evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rejected_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string"
+          },
+          "reason_zh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_id",
+          "reason_zh"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary_zh": {
+      "type": "string"
+    },
+    "additional_image_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "alignment",
+              "text",
+              "body",
+              "object",
+              "space",
+              "artifact",
+              "design"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "moderate",
+              "major",
+              "critical"
+            ]
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "uncertain"
+            ]
+          },
+          "observation_zh": {
+            "type": "string"
+          },
+          "query_quote": {
+            "type": "string"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "certainty",
+          "observation_zh",
+          "query_quote",
+          "bbox"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "transition": {
+            "type": "string",
+            "enum": [
+              "query_to_md",
+              "md_to_json",
+              "json_to_image"
+            ]
+          },
+          "event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "summary_zh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "transition",
+          "event_ids",
+          "summary_zh"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "events",
+    "rejected_issues",
+    "summary_zh",
+    "additional_image_issues",
+    "coverage"
+  ],
+  "additionalProperties": false
+}

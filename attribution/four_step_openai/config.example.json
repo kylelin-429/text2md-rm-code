@@ -1,0 +1,19 @@
+{
+  "version": "Unified RM v1",
+  "model": "gpt-6.1-sol",
+  "reasoning": "high",
+  "expected_samples": 542,
+  "expected_pairs": 271,
+  "expected_calls": 2168,
+  "max_output_tokens": 20000,
+  "concurrency": 48,
+  "image_detail": "high",
+  "image_policy": "original_png",
+  "scoring_policy": "alignment-aes-equal-v1",
+  "source": "full frozen 271-pair benchmark, 100 dev + 171 test; one original trajectory per side",
+  "human_labels_in_teacher": false,
+  "model_names_in_teacher": false,
+  "prior_judgments_in_teacher": false,
+  "new_samples": 438,
+  "new_expected_calls": 1752
+}

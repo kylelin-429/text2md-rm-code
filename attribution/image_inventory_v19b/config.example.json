@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning": "high",
+  "image_detail": "high",
+  "original_png": true,
+  "expected_pairs": 52,
+  "expected_calls": 156,
+  "stage1_input": [
+    "query",
+    "image_A",
+    "image_B"
+  ],
+  "stage23_input": [
+    "query",
+    "single_markdown",
+    "single_image",
+    "own_strengths",
+    "own_issues"
+  ],
+  "render_json_input": false,
+  "md_only_additional_audit": false,
+  "order": "canonical A then B; single order; no swapped rerun",
+  "stage23_isolated": true,
+  "score_baseline": 100,
+  "score_clipping": false,
+  "uncertain_item_contribution": 0,
+  "raw_points_anchors": [
+    2,
+    5,
+    10,
+    20
+  ],
+  "maximum_items_per_kind": 6,
+  "attributed_points": "integer, same sign as original or zero, magnitude <= original",
+  "max_output_tokens": {
+    "image_pair": 14000,
+    "md_attribution": 14000
+  },
+  "strength_admission": "Qualitative top-decile highlight among comparable competent designs; no percentile or dataset quota claim",
+  "changed_files": [
+    "prompts/image_pair_system.txt"
+  ],
+  "unchanged": [
+    "issue eligibility and severity",
+    "score anchors 2/5/10/20",
+    "baseline 100 and no clipping",
+    "single-candidate MD attribution prompt and schema",
+    "input isolation",
+    "no render JSON",
+    "no AB/BA rerun"
+  ],
+  "citation_recovery": "Same as v19: after three invalid attempts, earliest response passing other checks may have non-verbatim optional query citations cleared, with all judgments and scores untouched; every change logged."
+}

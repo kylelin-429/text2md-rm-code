@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Arena · 512 本地对比</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">A</span><strong>Arena</strong><span class="subtle">/</span><span>benchmark-512</span><span class="local-tag">本地评测</span></div><div class="top-actions"><span id="save-state" role="status">请先填写名称</span><button id="switch-session" class="session-chip">选择名称</button><button id="open-tools" class="quiet" disabled>保存 / 导出</button></div></header>
+<div id="persistence-alert" role="status" hidden></div>
+<div class="workspace" inert>
+<aside class="sidebar">
+ <div class="progress-heading"><strong>评测进度</strong><span><b id="done-count">0</b> / 512</span></div>
+ <div class="progress-track"><i id="progress-bar"></i></div>
+ <div id="vote-summary" class="vote-summary"></div>
+ <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索 prompt / case ID" aria-label="搜索案例"></label>
+ <div class="filter-row"><select id="status-filter" aria-label="筛选评测状态"><option value="all">全部案例</option><option value="unrated">未评</option><option value="rated">已评</option><option value="left">左侧更好</option><option value="tie">差不多</option><option value="right">右侧更好</option><option value="flagged">待复查</option></select><span id="filtered-count">512 条</span></div>
+ <nav id="case-list" aria-label="案例列表"></nav>
+ <div class="sidebar-bottom"><span class="session-label">当前评测会话</span><strong id="reviewer"></strong><p id="storage-mode">按名称独立保存。</p></div>
+</aside>
+<main id="main">
+ <div class="case-top"><div><span id="case-number" class="case-number"></span><strong id="case-id"></strong><span id="case-status" class="status-tag"></span></div><div class="navigation"><button id="prev" aria-label="上一题">←</button><label><input id="jump" type="number" min="1" max="512" aria-label="跳转题号"><span>/ 512</span></label><button id="next" aria-label="下一题">→</button><button id="next-unrated" class="quiet">下一未评</button></div></div>
+ <section class="prompt-section" aria-labelledby="prompt-heading"><div class="section-label"><h1 id="prompt-heading">Prompt</h1><div class="language-switch" role="group" aria-label="Prompt 语言"><button data-lang="original" aria-pressed="true">原文</button><button data-lang="zh" aria-pressed="false">中文参考</button></div><button id="copy-prompt" class="quiet">复制</button></div><div id="prompt-text"></div><button id="expand-prompt" class="text-button" hidden>展开全文 ↓</button><p id="translation-note" hidden>中文为原页面的机器翻译；判断要求以原文为准。</p></section>
+ <section class="compare" aria-label="左右图片对比">
+  <article class="image-column" data-side="left"><div class="image-heading"><span><b class="side-letter left">A</b>左侧</span><button data-zoom="left" class="quiet">放大 ↗</button></div><button class="image-stage" data-zoom="left" aria-label="放大左侧图片"><img id="left-image" alt="左侧候选图" decoding="async"><span class="image-error" hidden>图片读取失败，请确认 images 文件夹与 HTML 放在一起。</span></button></article>
+  <article class="image-column" data-side="right"><div class="image-heading"><span><b class="side-letter right">B</b>右侧</span><button data-zoom="right" class="quiet">放大 ↗</button></div><button class="image-stage" data-zoom="right" aria-label="放大右侧图片"><img id="right-image" alt="右侧候选图" decoding="async"><span class="image-error" hidden>图片读取失败，请确认 images 文件夹与 HTML 放在一起。</span></button></article>
+ </section>
+ <div class="notes-row"><label><span>备注</span><textarea id="note" rows="1" maxlength="4000" placeholder="可选：记录判断理由或待核查的问题" aria-label="当前案例备注"></textarea></label><label class="flag"><input id="flag" type="checkbox">待复查</label></div>
+ <footer class="decision-bar"><div class="decision-buttons" role="group" aria-label="选择较好的图片"><button data-vote="left" aria-pressed="false"><kbd>1</kbd>左侧更好</button><button data-vote="tie" aria-pressed="false"><kbd>2</kbd>差不多</button><button data-vote="right" aria-pressed="false"><kbd>3</kbd>右侧更好</button></div><div class="decision-options"><label><input id="auto-next" type="checkbox">选择后下一题</label><button id="undo" class="quiet" disabled>撤销上次选择</button><button id="clear-vote" class="quiet" disabled>清除本题选择</button></div><div class="keyboard-hint">← → 切换题目 · 1 / 2 / 3 选择 · 图片可放大</div></footer>
+ <div id="empty-state" hidden>没有符合筛选条件的案例。试试其他关键词或评测状态。</div>
+</main></div>
+<dialog id="image-dialog"><div class="zoom-header"><strong id="zoom-title"></strong><span>点击图片切换适应 / 实际尺寸</span><button id="close-image" aria-label="关闭大图">×</button></div><div id="zoom-scroll"><img id="zoom-image" alt="候选图放大预览"></div></dialog>
+<dialog id="tools-dialog"><div class="dialog-heading"><div><span class="eyebrow" id="tools-reviewer">本地标注</span><h2>保存、备份与恢复</h2></div><button id="close-tools" aria-label="关闭导出窗口">×</button></div><p id="tools-storage">每个名称的记录独立保存。导入只影响当前名称。</p><div class="export-actions"><button id="save-now" class="primary">立即保存</button><button id="load-session">重新加载</button></div><div class="export-actions"><button id="export-json">导出 JSON 备份</button><button id="export-csv">导出 CSV 表格</button><label class="file-button">导入 JSON<input id="import-file" type="file" accept=".json,application/json"></label></div><button id="migrate-legacy" class="quiet" hidden>导入旧版浏览器记录</button><p id="export-status" role="status"></p><p id="storage-file" class="storage-path"></p><div class="source-info"><strong>数据来源</strong><p>任务 20261209-04 · 512 个 case · 1,024 张图片<br>左侧保持原站 md 0，右侧保持原站 md 1。未带入原站的人评结果。</p><p>图片为原案例总览页面使用的 WebP 版本，未经重新压缩。数据与评测记录都保存在本机，不会向 Arena 提交标注。</p><a href="https://zekezhai-fee-scene.highway.canva-internal.dev/cases?task=20261209-04" target="_blank" rel="noopener">查看原页面 ↗</a></div></dialog>
+<dialog id="session-dialog" aria-labelledby="session-heading"><form id="session-form"><div class="dialog-heading"><div><span class="eyebrow">独立评测会话</span><h2 id="session-heading">先填写你的名称</h2></div><button id="cancel-session" type="button" aria-label="取消切换" hidden>×</button></div><p>不同名称，独立保存。再次输入同一名称，即可继续上次的评测。</p><label class="name-field" for="session-name">评测人 / Agent 名称<input id="session-name" name="reviewer" placeholder="例如 kyle、agent-sol、agent-neon" maxlength="80" required autocomplete="off"></label><p class="session-help">每个 agent 请用不同名称。同名会进入同一份记录；名称不是密码。</p><p id="session-error" class="error-text" role="alert" hidden></p><button id="start-session" type="submit" class="primary">开始 / 加载记录</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="dataset" type="application/json">/* DATA */</script>
+<script>/* APP */</script>
+</body></html>
